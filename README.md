@@ -1,30 +1,54 @@
 # Markdown Sorter & Cleaner (Android)
 
-This is the Android source project, not a prebuilt APK. Open the folder in Android Studio and build the `app` module.
+Android source project for sorting and cleaning Markdown chapter files. The project is configured for **32-bit ARM (`armeabi-v7a`) devices running Android 8.0 (API 26) or newer**.
 
-## What it does
+## Features
 
 1. Imports multiple `.md` files through Android's document picker.
-2. Imports the supplied spam-pattern `.txt` file. Each non-empty line is treated as one Java regular expression; `#` comment lines are ignored.
-3. Removes every regex match from chapter titles and chapter bodies. This handles the supplied obfuscated Unicode letter-class expression as well as suffix expressions such as `^\s*\.com\s*$` and `^\s*\.net\s*$`.
-4. Parses `## ` chapter headings, removes repeated title blocks at the beginning of chapter bodies, deduplicates chapters, and sorts numbered chapters numerically before unnumbered titles.
-5. Saves the result as `file.md`.
-6. Exports the imported regex list as a plain `.txt` file so it remains importable by other tools.
+2. Imports the supplied spam-pattern `.txt` file. Each non-empty line is treated as one Java regular expression; lines beginning with `#` are ignored.
+3. Removes matches from chapter titles and bodies using the imported regular expressions.
+4. Parses chapters beginning with `## `, removes repeated title blocks at the beginning of chapter bodies, deduplicates chapters, and sorts numbered chapters numerically before unnumbered titles.
+5. Saves the processed result as a Markdown file.
+6. Exports the imported regex list as a plain `.txt` file.
 
-Original source files are read only and are never overwritten.
+Original Markdown files are read only and are not overwritten.
 
-## Build
+## Android compatibility and ABI
 
-- Android Studio: open this directory, allow Gradle sync, then Build > Build Bundle(s) / APK(s) > Build APK(s).
-- Command line (with Android SDK installed): `./gradlew assembleDebug`
-- APK output: `app/build/outputs/apk/debug/app-debug.apk`
-
-## Compatibility
-
-- Minimum Android: 6.0 (API 23)
-- Compile/target SDK: 35
+- Minimum Android version: **Android 8.0 (API 26)**
+- Target SDK: 35
+- ABI: **armeabi-v7a only (32-bit ARM)**
 - Java/Kotlin target: 17
+- Android Gradle Plugin: 8.7.3
+- Gradle: 8.9
 
-## Notes
+This APK is not configured for `arm64-v8a`, x86, or x86_64. It is intended for 32-bit ARM Android devices.
 
-The parser follows the supplied C program's `## ` heading convention. It does not treat `#` or `###` headings as chapter boundaries. A regex removes only the text matched by that expression; it does not automatically remove the surrounding paragraph or line.
+## Build on GitHub
+
+The included workflow is `.github/workflows/android.yml`.
+
+1. Create a GitHub repository and push this project to the `main` branch.
+2. GitHub Actions automatically builds the debug APK on push or pull request.
+3. You can also run it manually from the repository's **Actions** tab using **Android ARMv7 Build** → **Run workflow**.
+4. Download the artifact named `MarkdownSorter-Android8-ARMv7-debug` from the completed workflow run.
+
+The workflow installs Gradle on the GitHub-hosted runner. A local Gradle installation or Gradle wrapper is not required for the GitHub build.
+
+## Local build (optional)
+
+With JDK 17, Android SDK 35, and Gradle 8.9 installed, run:
+
+```bash
+gradle --no-daemon assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Parser notes
+
+- Chapter boundaries are lines starting exactly with `## `; `#` and `###` headings are not chapter boundaries.
+- The duplicate numbered chapter keeps the longest body.
+- Unnumbered chapters are sorted alphabetically by title.
+- A regex removes only the matching text; it does not automatically remove the surrounding paragraph or line.
+- Invalid regex lines are skipped and reported by the app.
