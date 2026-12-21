@@ -29,7 +29,7 @@ This APK is not configured for `arm64-v8a`, x86, or x86_64. It is intended for 3
 The included workflow is `.github/workflows/android.yml`.
 
 1. Create a GitHub repository and push this project to the `main` branch.
-2. GitHub Actions automatically builds the debug APK on push or pull request.
+2. GitHub Actions automatically builds the release APK on push or pull request.
 3. You can also run it manually from the repository's **Actions** tab using **Android ARMv7 Build** → **Run workflow**.
 4. Download the artifact named `MarkdownSorter-Android8-ARMv7-debug` from the completed workflow run.
 
@@ -40,7 +40,7 @@ The workflow installs Gradle on the GitHub-hosted runner. A local Gradle install
 With JDK 17, Android SDK 35, and Gradle 8.9 installed, run:
 
 ```bash
-gradle --no-daemon assembleDebug
+gradle --no-daemon assembleRelease
 ```
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
@@ -52,3 +52,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`.
 - Unnumbered chapters are sorted alphabetically by title.
 - A regex removes only the matching text; it does not automatically remove the surrounding paragraph or line.
 - Invalid regex lines are skipped and reported by the app.
+
+## Release build
+
+GitHub Actions builds an optimized **release** APK for `armeabi-v7a` only, with R8 code shrinking/minification and Android resource shrinking enabled. The workflow artifact is **unsigned** because no signing key is included in the source ZIP. To install it on a device, sign the APK with your own release keystore first.

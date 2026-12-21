@@ -1,4 +1,4 @@
-name: Android ARMv7 Build
+name: Android ARMv7 Release (Debug Key)
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  build:
+  build-release:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout source
@@ -34,12 +34,12 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build debug APK (armeabi-v7a)
-        run: gradle --no-daemon clean assembleDebug
+      - name: Build release APK (Signed with Debug Key)
+        run: gradle --no-daemon clean assembleRelease
 
-      - name: Upload APK
+      - name: Upload release APK
         uses: actions/upload-artifact@v4
         with:
-          name: MarkdownSorter-Android8-ARMv7-debug
-          path: app/build/outputs/apk/debug/*.apk
+          name: MarkdownSorter-Android8-ARMv7-debug-signed
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error
