@@ -22,9 +22,6 @@ android {
 
     buildTypes {
         release {
-            // Use the debug signing config for convenient testing
-            signingConfig = signingConfigs.getByName("debug")
-            
             // Optimized release build: remove unused code and resources.
             isMinifyEnabled = true
             isShrinkResources = true
