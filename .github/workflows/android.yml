@@ -49,10 +49,10 @@ jobs:
             -validity 10000 \
             -dname "CN=Android Debug,O=Android,C=US"
 
-      - name: Build APK
+      - name: Build ARMv7 Release APK
         run: gradle --no-daemon clean assembleRelease
 
-      - name: Upload release APK
+      - name: Upload Android 8 ARMv7 Release APK
         uses: actions/upload-artifact@v4
         with:
           name: MarkdownSorter-Android8-ARMv7-release
