@@ -1,3 +1,4 @@
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -20,21 +21,11 @@ android {
         }
     }
 
-    signingConfigs {
-        create("debugKey") {
-            storeFile = file("debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
-
     buildTypes {
         release {
-            // Sign release build with Android debug key.
-            signingConfig = signingConfigs.getByName("debugKey")
+            // Use Android's automatically managed debug signing key.
+            signingConfig = signingConfigs.getByName("debug")
 
-            // Optimized release build.
             isMinifyEnabled = true
             isShrinkResources = true
 
