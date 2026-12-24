@@ -20,11 +20,24 @@ android {
         }
     }
 
+    signingConfigs {
+        create("debugKey") {
+            storeFile = file("debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
+    }
+
     buildTypes {
         release {
-            // Optimized release build: remove unused code and resources.
+            // Sign release build with Android debug key.
+            signingConfig = signingConfigs.getByName("debugKey")
+
+            // Optimized release build.
             isMinifyEnabled = true
             isShrinkResources = true
+
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
